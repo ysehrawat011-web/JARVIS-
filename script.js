@@ -118,9 +118,6 @@ function reply(message) {
 
 function processCommand(command) {
     const text = command.toLowerCase().trim();
-    const hindi = language.value === "hi-IN";
-
-    statusText.innerText = "PROCESSING COMMAND...";
 
     if (
         text.includes("hello") ||
@@ -128,98 +125,55 @@ function processCommand(command) {
         text.includes("नमस्ते") ||
         text.includes("हेलो")
     ) {
-        reply(hindi
-            ? "नमस्ते सर! मैं आपकी कैसे सहायता कर सकता हूँ?"
-            : "Hello Sir! How may I assist you?");
+        reply("Hello Sir! I am always ready to assist you.");
     }
 
-    else if (
-        text.includes("time") ||
-        text.includes("समय")
-    ) {
-        const time = new Date().toLocaleTimeString(
-            hindi ? "hi-IN" : "en-IN"
-        );
-
-        reply(hindi
-            ? "सर, अभी समय है " + time
-            : "Sir, the current time is " + time);
+    else if (text.includes("your name") || text.includes("तुम्हारा नाम")) {
+        reply("My name is JARVIS, your personal assistant.");
     }
 
-    else if (
-        text.includes("date") ||
-        text.includes("तारीख")
-    ) {
-        const date = new Date().toLocaleDateString(
-            hindi ? "hi-IN" : "en-IN"
-        );
-
-        reply(hindi
-            ? "आज की तारीख है " + date
-            : "Today's date is " + date);
+    else if (text.includes("time") || text.includes("समय")) {
+        const time = new Date().toLocaleTimeString();
+        reply("Sir, the current time is " + time);
     }
 
-    else if (
-        text.includes("your name") ||
-        text.includes("who are you") ||
-        text.includes("तुम कौन")
-    ) {
-        reply(hindi
-            ? "सर, मेरा नाम जार्विस है।"
-            : "Sir, my name is JARVIS, your personal assistant.");
+    else if (text.includes("date") || text.includes("तारीख")) {
+        const date = new Date().toLocaleDateString();
+        reply("Today's date is " + date);
     }
 
-    else if (
-        text.includes("open google") ||
-        text.includes("गूगल खोलो")
-    ) {
-        reply(hindi
-            ? "गूगल खोल रहा हूँ सर।"
-            : "Opening Google, Sir.");
+    else if (text.includes("how are you") || text.includes("कैसे हो")) {
+        reply("I am functioning perfectly, Sir.");
+    }
 
+    else if (text.includes("open google")) {
+        reply("Opening Google, Sir.");
         window.open("https://www.google.com", "_blank");
     }
 
-    else if (
-        text.includes("open youtube") ||
-        text.includes("यूट्यूब खोलो")
-    ) {
-        reply(hindi
-            ? "यूट्यूब खोल रहा हूँ सर।"
-            : "Opening YouTube, Sir.");
-
+    else if (text.includes("open youtube")) {
+        reply("Opening YouTube, Sir.");
         window.open("https://www.youtube.com", "_blank");
     }
 
-    else if (
-        text.includes("thank you") ||
-        text.includes("धन्यवाद")
-    ) {
-        reply(hindi
-            ? "आपका स्वागत है सर।"
-            : "You're welcome, Sir.");
+    else if (text.includes("open wikipedia")) {
+        reply("Opening Wikipedia, Sir.");
+        window.open("https://www.wikipedia.org", "_blank");
     }
 
-    else if (
-        text.includes("stop") ||
-        text.includes("बंद करो")
-    ) {
-        reply(hindi
-            ? "ठीक है सर।"
-            : "Understood, Sir.");
+    else if (text.includes("thank you") || text.includes("धन्यवाद")) {
+        reply("You are welcome, Sir.");
+    }
 
-        stopJarvis();
-        return;
+    else if (text.includes("who created you")) {
+        reply("I was created as your personal JARVIS assistant.");
     }
 
     else {
-        reply(hindi
-            ? "माफ कीजिए सर, मैं इस कमांड को अभी समझ नहीं पाया।"
-            : "Sorry Sir, I don't understand that command yet.");
+        reply("Sorry Sir, I don't understand this command yet.");
     }
-
-    statusText.innerText = "SYSTEM ONLINE";
 }
+
 
 // TEXT COMMAND
 
